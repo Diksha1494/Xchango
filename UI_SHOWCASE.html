@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XCHANGO - UI Showcase</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5ff 50%, #e0e7ff 100%);
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #1f2937;
+        }
+        
+        .screen-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+        
+        .screen {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .screen:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .screen-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .screen-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .screen-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .screen-content {
+            color: #4b5563;
+            line-height: 1.8;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .color-box {
+            width: 120px;
+            height: 80px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .btn-preview {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(124, 58, 237, 0.3);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 6px 8px rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #7c3aed;
+            border: 2px solid #7c3aed;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .card-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .card-demo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .badge-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        
+        .badge-green {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .badge-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .badge-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .nav-demo {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .screen-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 XCHANGO UI Showcase</h1>
+        <p class="subtitle">Modern, Gradient-Based Design for Community Skill Exchange</p>
+        
+        <!-- Navigation Demo -->
+        <div class="section">
+            <h2 class="section-title">🎨 Brand & Navigation</h2>
+            <div class="nav-demo">
+                <div class="logo">
+                    <div class="logo-box">X</div>
+                    <div class="logo-text">XCHANGO</div>
+                </div>
+                <div>
+                    <span class="btn-preview btn-secondary">Login</span>
+                    <span class="btn-preview btn-primary">Sign Up</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="section">
+            <h2 class="section-title">🎨 Color Palette</h2>
+            <div class="screen full-width">
+                <div class="color-palette">
+                    <div class="color-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        Primary<br>Purple
+                    </div>
+                    <div class="color-box" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        Accent<br>Green
+                    </div>
+                    <div class="color-box" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                        Emergency<br>Red
+                    </div>
+                    <div class="color-box" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                        Info<br>Blue
+                    </div>
+                    <div class="color-box" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        Warning<br>Orange
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pages Overview -->
+        <div class="section">
+            <h2 class="section-title">📱 Pages & Features</h2>
+            <div class="screen-grid">
+                
+                <!-- Homepage -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🏠</span>
+                        <h3 class="screen-title">Homepage</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Landing Page with:</strong></p>
+                        <ul class="feature-list">
+                            <li>Hero section with gradient text</li>
+                            <li>Animated entrance effects</li>
+                            <li>Stats showcase (100+ skills, 50+ students)</li>
+                            <li>Feature cards with icons</li>
+                            <li>Clear CTAs (Sign Up, Browse)</li>
+                            <li>Footer with branding</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Login -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🔐</span>
+                        <h3 class="screen-title">Login Page</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Clean Authentication:</strong></p>
+                        <ul class="feature-list">
+                            <li>Glass morphism effect card</li>
+                            <li>Email & password fields</li>
+                            <li>Error handling display</li>
+                            <li>Loading states</li>
+                            <li>Link to signup</li>
+                        </ul>
+                        <div class="preview-box">
+                            <input type="text" placeholder="Email" style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px;">
+                            <button class="btn-preview btn-primary" style="width: 100%;">Login</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signup -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">✨</span>
+                        <h3 class="screen-title">Signup Page</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Registration with Skill Selection:</strong></p>
+                        <ul class="feature-list">
+                            <li>Name, email, password, college</li>
+                            <li>Multi-select skill chips</li>
+                            <li>Skills offered (purple chips)</li>
+                            <li>Skills wanted (green chips)</li>
+                            <li>100 XPoints welcome bonus</li>
+                        </ul>
+                        <div class="preview-box">
+                            <span class="badge badge-purple">Programming</span>
+                            <span class="badge badge-purple">Design</span>
+                            <span class="badge badge-green">Music</span>
+                            <span class="badge badge-green">Language</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">📊</span>
+                        <h3 class="screen-title">Dashboard</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Overview Hub:</strong></p>
+                        <ul class="feature-list">
+                            <li>Welcome message with user name</li>
+                            <li>XPoints balance card</li>
+                            <li>Skills posted count</li>
+                            <li>User rating display</li>
+                            <li>Quick action cards</li>
+                            <li>Recent activity feed</li>
+                        </ul>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-number">100</div>
+                                <div class="stat-label">XPoints</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">3</div>
+                                <div class="stat-label">Skills</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">4.5</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browse Skills -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🔍</span>
+                        <h3 class="screen-title">Browse Skills</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Advanced Search & Filter:</strong></p>
+                        <ul class="feature-list">
+                            <li>Search bar with live filtering</li>
+                            <li>Category dropdown</li>
+                            <li>Level filter (Beginner/Intermediate/Advanced)</li>
+                            <li>Mode filter (Online/Offline/Both)</li>
+                            <li>Skill cards with details</li>
+                            <li>One-click request button</li>
+                        </ul>
+                        <div class="card-demo">
+                            <h4 style="font-weight: 600; margin-bottom: 10px;">React.js Development</h4>
+                            <span class="badge badge-purple">Programming</span>
+                            <span class="badge badge-blue">Advanced</span>
+                            <p style="margin: 10px 0; color: #6b7280; font-size: 0.9rem;">Learn modern React with hooks...</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-weight: 600; color: #7c3aed;">20 XP</span>
+                                <button class="btn-preview btn-primary">Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post Skill -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">➕</span>
+                        <h3 class="screen-title">Post Skill</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Create Skill Form:</strong></p>
+                        <ul class="feature-list">
+                            <li>Title input</li>
+                            <li>Category selection</li>
+                            <li>Description textarea</li>
+                            <li>Level dropdown</li>
+                            <li>Mode selection</li>
+                            <li>Availability text</li>
+                            <li>XPoints pricing</li>
+                            <li>Submit & Cancel buttons</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Emergency -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🚨</span>
+                        <h3 class="screen-title">Emergency Help</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Urgent Assistance:</strong></p>
+                        <ul class="feature-list">
+                            <li>Create emergency request</li>
+                            <li>Urgency levels (Low/Medium/High)</li>
+                            <li>Deadline picker</li>
+                            <li>Status tracking</li>
+                            <li>"I Can Help" button</li>
+                            <li>Bonus XPoints (20-50 XP)</li>
+                        </ul>
+                        <div class="preview-box" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-color: #f87171;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span class="badge badge-red">High • 50 XP</span>
+                                <span class="badge badge-green">Open</span>
+                            </div>
+                            <h4 style="font-weight: 600; margin-bottom: 5px;">Need Python Help ASAP</h4>
+                            <p style="font-size: 0.9rem; color: #7f1d1d;">Assignment due tomorrow...</p>
+                            <button class="btn-preview btn-success" style="margin-top: 10px;">I Can Help! 🚀</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallet -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">💰</span>
+                        <h3 class="screen-title">Wallet</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>Transaction History:</strong></p>
+                        <ul class="feature-list">
+                            <li>Current XPoints balance</li>
+                            <li>Total earned display</li>
+                            <li>Total spent display</li>
+                            <li>Filter by type (All/Earn/Spend)</li>
+                            <li>Transaction list with details</li>
+                            <li>Date & time stamps</li>
+                            <li>Category badges</li>
+                        </ul>
+                        <div class="preview-box">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
+                                <div>
+                                    <div style="font-weight: 600;">Skill requested: React.js</div>
+                                    <div style="font-size: 0.85rem; color: #6b7280;">Dec 15, 2024</div>
+                                </div>
+                                <div style="color: #dc2626; font-weight: 700; font-size: 1.2rem;">-20 XP</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                                <div>
+                                    <div style="font-weight: 600;">Emergency help completed</div>
+                                    <div style="font-size: 0.85rem; color: #6b7280;">Dec 14, 2024</div>
+                                </div>
+                                <div style="color: #10b981; font-weight: 700; font-size: 1.2rem;">+50 XP</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">👤</span>
+                        <h3 class="screen-title">Profile</h3>
+                    </div>
+                    <div class="screen-content">
+                        <p><strong>User Profile Display:</strong></p>
+                        <ul class="feature-list">
+                            <li>Avatar with initial</li>
+                            <li>Name, email, college</li>
+                            <li>Join date</li>
+                            <li>XPoints & rating stats</li>
+                            <li>Skills offered list</li>
+                            <li>Skills wanted list</li>
+                            <li>Bio section</li>
+                            <li>Achievement badges</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Design Features -->
+        <div class="section">
+            <h2 class="section-title">✨ Design Features</h2>
+            <div class="screen-grid">
+                
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🎨</span>
+                        <h3 class="screen-title">Visual Effects</h3>
+                    </div>
+                    <div class="screen-content">
+                        <ul class="feature-list">
+                            <li>Glass morphism backgrounds</li>
+                            <li>Gradient text effects</li>
+                            <li>Smooth animations (fade-in, slide-up)</li>
+                            <li>Hover lift effects on cards</li>
+                            <li>Shadow transitions</li>
+                            <li>Custom animations with delays</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">📱</span>
+                        <h3 class="screen-title">Responsive Design</h3>
+                    </div>
+                    <div class="screen-content">
+                        <ul class="feature-list">
+                            <li>Mobile-first approach</li>
+                            <li>Hamburger menu on mobile</li>
+                            <li>Responsive grid layouts</li>
+                            <li>Touch-friendly buttons</li>
+                            <li>Adaptive sidebar</li>
+                            <li>Collapsible navigation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="screen">
+                    <div class="screen-header">
+                        <span class="screen-icon">🎯</span>
+                        <h3 class="screen-title">UI Components</h3>
+                    </div>
+                    <div class="screen-content">
+                        <div>
+                            <p style="margin-bottom: 15px;"><strong>Button Styles:</strong></p>
+                            <button class="btn-preview btn-primary">Primary Button</button>
+                            <button class="btn-preview btn-secondary">Secondary Button</button>
+                            <button class="btn-preview btn-success">Success Button</button>
+                            <button class="btn-preview btn-danger">Danger Button</button>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <p style="margin-bottom: 10px;"><strong>Badges:</strong></p>
+                            <span class="badge badge-purple">Purple</span>
+                            <span class="badge badge-green">Green</span>
+                            <span class="badge badge-red">Red</span>
+                            <span class="badge badge-blue">Blue</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="section">
+            <h2 class="section-title">⚙️ Technical Implementation</h2>
+            <div class="screen full-width">
+                <div class="screen-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                        <div>
+                            <h3 style="font-weight: 700; margin-bottom: 15px; color: #1f2937;">🎨 Styling</h3>
+                            <ul class="feature-list">
+                                <li>Tailwind CSS for utility classes</li>
+                                <li>Custom CSS variables for gradients</li>
+                                <li>Space Mono + Inter font pairing</li>
+                                <li>Custom animation keyframes</li>
+                                <li>Responsive breakpoints</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="font-weight: 700; margin-bottom: 15px; color: #1f2937;">⚡ Interactions</h3>
+                            <ul class="feature-list">
+                                <li>React hooks (useState, useEffect)</li>
+                                <li>Form validation</li>
+                                <li>Loading states</li>
+                                <li>Error handling</li>
+                                <li>Success messages</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="font-weight: 700; margin-bottom: 15px; color: #1f2937;">🔄 Real-time Updates</h3>
+                            <ul class="feature-list">
+                                <li>Automatic XPoints updates</li>
+                                <li>Transaction logging</li>
+                                <li>Status changes</li>
+                                <li>Dynamic filtering</li>
+                                <li>Live search</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 40px 0; color: #6b7280; font-family: 'Space Mono', monospace;">
+            <p style="font-size: 1.1rem;">Built with 💜 using Next.js 14, Tailwind CSS, and MongoDB</p>
+            <p style="margin-top: 10px;">XCHANGO - Where Skills Meet Community 🚀</p>
+        </div>
+
+    </div>
+</body>
+</html>
